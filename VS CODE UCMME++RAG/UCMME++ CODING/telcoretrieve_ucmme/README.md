@@ -97,3 +97,41 @@ Run the package tests from this directory:
 ```powershell
 python -m unittest discover -s .\telcoretrieve_ucmme\tests -v
 ```
+
+## Streamlit application
+
+From the `UCMME++ CODING` directory, install the app dependencies and run:
+
+```powershell
+python -m pip install -r .\requirements.txt
+python -m streamlit run .\streamlit_app.py
+```
+
+Upload TXT, Markdown, JSONL, or PDF sources in the sidebar. The app builds a
+session-local BM25/metadata index, applies the adaptive router, telecom reranker,
+query expansion, confidence gate, and evidence compression, and displays the
+retrieved citations. Install `requirements-dense.txt` as well to enable the
+optional sentence-transformers dense retriever; this downloads a model and may
+use substantial memory, so it is off by default on hosted deployments.
+
+Answer generation uses the OpenAI Responses API when `OPENAI_API_KEY` is
+configured. For local use, set it as an environment variable. On Streamlit
+Community Cloud, add it under the app's **Settings > Secrets**:
+
+```toml
+OPENAI_API_KEY = "your-key"
+OPENAI_MODEL = "gpt-4o-mini"
+```
+
+Never commit API keys. The public app keeps uploaded documents in session memory
+and sends only the question and retrieved evidence to OpenAI for generation.
+Do not upload confidential documents. Set an OpenAI project spending limit
+before enabling generation on a public app; the per-browser query limit is only
+a safeguard against accidental use, not an account-wide quota.
+
+For Streamlit Community Cloud, select the GitHub repository
+`endalkmamo123-cell/machinelearningass1`, branch
+`upload/ucmme-architecture-diagram`, and main file
+`VS CODE UCMME++RAG/UCMME++ CODING/streamlit_app.py`. The adjacent
+`requirements.txt` contains the lightweight app dependencies and avoids
+installing the simulation's PyTorch stack on the hosted RAG app.
