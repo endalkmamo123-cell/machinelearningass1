@@ -1,0 +1,79 @@
+{
+  "scope": "deterministic synthetic equation-level reference; not PyTorch model inference or task-performance benchmarking",
+  "seed": 42,
+  "scenarios": [
+    {
+      "scenario": "nominal",
+      "mean_surprise": 0.03196639125849103,
+      "mean_uncertainty": 0.001890453486055424,
+      "mean_curiosity": 6.046490597368431e-05,
+      "mean_reliability": 0.9065400389748859,
+      "mean_meta_cognition": 0.07505322719675038,
+      "mean_adaptive_gain": 1.5009520214466083,
+      "mean_abs_unified_state": 0.3029709089241328,
+      "max_abs_output": 0.8042336033798163,
+      "theoretical_output_bound": 1.2915992265362501,
+      "checks_passed": 10,
+      "checks_total": 10,
+      "status": "PASS"
+    },
+    {
+      "scenario": "novelty",
+      "mean_surprise": 0.5082911273416666,
+      "mean_uncertainty": 0.2685013989941334,
+      "mean_curiosity": 0.13651930986757355,
+      "mean_reliability": 0.49967283541438046,
+      "mean_meta_cognition": 0.5379836857159882,
+      "mean_adaptive_gain": 1.6338229722589932,
+      "mean_abs_unified_state": 0.9442781407938352,
+      "max_abs_output": 0.6480464397279908,
+      "theoretical_output_bound": 0.7639955494311811,
+      "checks_passed": 10,
+      "checks_total": 10,
+      "status": "PASS"
+    },
+    {
+      "scenario": "sensor_fault",
+      "mean_surprise": 0.37620465146357884,
+      "mean_uncertainty": 0.15684391354212596,
+      "mean_curiosity": 0.058952071541248575,
+      "mean_reliability": 0.28780062880949814,
+      "mean_meta_cognition": 0.527221470809878,
+      "mean_adaptive_gain": 1.3781329935615119,
+      "mean_abs_unified_state": 0.7510144627649982,
+      "max_abs_output": 0.33797756811032076,
+      "theoretical_output_bound": 0.4354992310677169,
+      "checks_passed": 10,
+      "checks_total": 10,
+      "status": "PASS"
+    },
+    {
+      "scenario": "recovery",
+      "mean_surprise": 0.0637169943003782,
+      "mean_uncertainty": 0.007483446765174353,
+      "mean_curiosity": 0.00047644236426668023,
+      "mean_reliability": 0.8215093214184972,
+      "mean_meta_cognition": 0.11642361765050806,
+      "mean_adaptive_gain": 1.468127348441542,
+      "mean_abs_unified_state": 0.3053908406602983,
+      "max_abs_output": 0.7935440908106128,
+      "theoretical_output_bound": 1.1754519159337617,
+      "checks_passed": 10,
+      "checks_total": 10,
+      "status": "PASS"
+    }
+  ],
+  "checks": [
+    "finite",
+    "uncertainty_[0,1)",
+    "curiosity_[0,1)",
+    "reliability_[0,1]",
+    "meta_[0,1]",
+    "gain_positive",
+    "attention_sums_to_1",
+    "domain_weights_sum_to_1",
+    "g2_weights_sum_to_1",
+    "output_within_bound"
+  ],
+  "overall_status": "PASS"
+}
